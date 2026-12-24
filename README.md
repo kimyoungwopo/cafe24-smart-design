@@ -319,6 +319,16 @@ node bin/cafe24-smart-design-check.mjs --strict /path/to/skin
 
 디렉터리 안의 `.html`과 `.htm`을 재귀적으로 검사하고, registry에 없는 모듈·변수·수정자와 위치를 출력합니다. 기본 종료 코드는 발견 항목이 있어도 0이며, `--strict`를 사용하면 1입니다. 실행 오류는 2입니다. npm으로 설치하면 `cafe24-smart-design-check` 명령을 사용할 수 있습니다.
 
+CI에서 메인과 상품 상세 템플릿만 검사하려면 두 파일의 경로를 함께 지정합니다.
+
+```bash
+skin="/path/to/skin"
+node bin/cafe24-smart-design-check.mjs --strict --json \
+  "$skin/index.html" "$skin/product/detail.html" > report.json
+```
+
+미등록 항목이 있어 종료 코드가 `1`이어도 `report.json`에는 두 파일의 검사 결과가 남습니다. 입력 파일이 없으면 종료 코드는 `2`이고, 오류는 표준 오류(`stderr`)로 출력되며 `report.json`은 비어 있습니다. 보고서를 공유하기 전에 `files[].file`에 포함된 절대 경로를 확인하세요.
+
 Registry는 **선별된 목록**이므로 미등록 항목은 잘못되었다는 뜻이 아닙니다. 이 정적 검사는 변수의 모듈별 scope, 실제 동작, 스킨 설정이나 카페24 서버의 렌더링을 검증하지 않습니다. 반드시 공식 자료와 테스트 스킨 preview에서 확인하세요.
 
 ## 출처와 검증 범위
